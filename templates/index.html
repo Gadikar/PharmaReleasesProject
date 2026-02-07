@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Press Release Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pharma Intelligence Feed</h1>
+        </header>
+        
+        <div class="main-content">
+            <aside class="filter-panel">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <label>Company</label>
+                    <select id="company">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Date Range</label>
+                    <input type="date" id="start_date" placeholder="Start Date">
+                    <input type="date" id="end_date" placeholder="End Date">
+                </div>
+                
+                <button onclick="clearFilters()">Clear Filters</button>
+            </aside>
+            
+            <main class="content">
+                <div class="search-bar">
+                    <input type="text" id="search" placeholder="Search press releases by title...">
+                    <button onclick="performSearch()">Search</button>
+                </div>
+                
+                <div id="results-count"></div>
+                <div id="results"></div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
